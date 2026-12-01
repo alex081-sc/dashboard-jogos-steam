@@ -26,19 +26,23 @@ def ler_csv():
     return jogos
 
 def converte_preco(preco):
+    '''converte o preco de N/A (gratis) para zero'''
     if preco == "NA":
         return 0
     return float(preco)
 
 def converte_nota(nota):
+    '''converte as notas que estão em string para int'''
     return int(nota)
 
 def converte_tempo(tempo):
+    '''converte o tempo se o jogo não possuir final (N/A) e transforma em 0'''
     if tempo == "NA":
         return 0
     return int(tempo)
 
 def prepara_jogos(jogos):
+    '''prepara o csv jogos para a leitura e tratamento de dados'''
     jogos_prep = []
     for jogo in jogos:
         jogo_prep = {
@@ -55,6 +59,7 @@ def prepara_jogos(jogos):
     return jogos_prep
 
 def jogo_mais_longo(jogos):
+    '''busca o jogo mais longo em minutos'''
     tempo = 0
     nome_jogo= ""
     for jogo in jogos:
@@ -64,6 +69,7 @@ def jogo_mais_longo(jogos):
     return nome_jogo, tempo
 
 def melhor_jogo(jogos):
+    '''busca o jogo mais avaliado'''
     nota = 0
     nome_jogo = ""
     for jogo in jogos:
@@ -73,6 +79,7 @@ def melhor_jogo(jogos):
     return nota, nome_jogo
 
 def empresa_com_mais_jogos(jogos):
+    '''separa a empresa que possui mais jogos'''
     empresas = {}
     for jogo in jogos:
         nome = jogo["publicadora"]
@@ -85,12 +92,14 @@ def empresa_com_mais_jogos(jogos):
     return nome_empresa, qntd_jogos
 
 def preco_medio_jogos(jogos):
+    '''calcula o preço medio de todos os jogos'''
     soma = 0
     for jogo in jogos:
         soma = soma + jogo["preco"]
     return soma / len(jogos)
     
 def carrega_jogos():
+    '''carrega os jogos para o programa'''
     return(prepara_jogos(ler_csv()))
 
     
