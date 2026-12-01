@@ -16,38 +16,43 @@ def montar_tabela(jogos):
             "Desenvolvedora": jogo["desenvolvedora"],
             "Publicadora": jogo["publicadora"],
             "Metascore": jogo["metascore"],
+            "Avaliação": faixa_metascore(jogo["metascore"]),
             "Tempo medio em minutos": jogo["tempo_medio_min"]
         }
         tabela.append(linha)
     return tabela
 
 def listar_desenvolvedoras(jogos):
-    desenvolvedoras = []
+    desenvolvedoras = set()
     for jogo in jogos:
-        if jogo["desenvolvedora"] not in desenvolvedoras:
-            desenvolvedoras.append(jogo["desenvolvedora"])
-    return desenvolvedoras
+        desenvolvedoras.add(jogo["desenvolvedora"])
+    return sorted(desenvolvedoras)
 
 def filtrar_por_desenvolvedora(opcao, jogos):
-    jogos_categoria = []
     if opcao == "Todas":
         return jogos
-    for jogo in jogos:
-        if opcao in jogo["desenvolvedora"]:
-            jogos_categoria.append(jogo)
+    jogos_categoria = [jogo for jogo in jogos if opcao in jogo["desenvolvedora"]]
     return jogos_categoria
 
 def buscar_jogos(busca, jogos):
-    jogos_busc = []
-    busca_padrao = busca.lower().strip()
-    for jogo in jogos:
-        jogo_padrao = jogo["jogo"].lower().strip()
-        if busca_padrao in jogo_padrao:
-            jogos_busc.append(jogo)
+    jogos_busc = [jogo for jogo in jogos if busca.lower().strip() in jogo["jogo"].lower().strip()]
     return jogos_busc
+    
+
 
 def sortear_jogo(jogos): # funcao extra
-    return rd.choice(jogos)
+    return rd.choice(jogo)
+
+def faixa_metascore(nota):
+    if nota >= 75:
+        return 'Excelente'
+    elif nota >= 50 and nota < 75:
+        return 'Bom'
+    elif nota >= 25 and nota < 50:
+        return 'Regular'
+    elif nota < 25:
+        return 'Tente denovo mt ruim slk'
+
     
 
 def main():
@@ -78,11 +83,12 @@ def main():
 
     jogos = dados.carrega_jogos()
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4 = st.columns(4)
     
     jogo_mais_longo, tempo_jogo = dados.jogo_mais_longo(jogos)
     nota_jogo, melhor_jogo = dados.melhor_jogo(jogos)
     maior_empresa, qntd_jogos_empresa = dados.empresa_com_mais_jogos(jogos)
+    preco_medio = dados.preco_medio_jogos(jogos)
     
     col1.metric("Publicadora/Empresa com mais jogos lançados", maior_empresa)
     col1.caption(f"Quantidade de jogos: {qntd_jogos_empresa}")
@@ -92,6 +98,8 @@ def main():
 
     col3.metric("Jogo com maior tempo médio", jogo_mais_longo)
     col3.caption(f"Tempo médio: {tempo_jogo} Minutos")
+    
+    col4.metric(f"Preço médio dos jogos", f"${preco_medio:.2f}")
     
     col_busca, col_desenv = st.columns(2)
 

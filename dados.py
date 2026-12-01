@@ -61,7 +61,6 @@ def jogo_mais_longo(jogos):
         if tempo < jogo["tempo_medio_min"]:
             tempo = jogo["tempo_medio_min"]
             nome_jogo = jogo["jogo"]
-
     return nome_jogo, tempo
 
 def melhor_jogo(jogos):
@@ -82,19 +81,19 @@ def empresa_com_mais_jogos(jogos):
         else:
             empresas[nome] = 1
     
-    mais_famosa = max(empresas, key=empresas.get)
-    nome_empresa = mais_famosa
-    qntd_jogos = empresas[mais_famosa]
-
+    nome_empresa, qntd_jogos = max(empresas.items(), key=lambda item:item[1])
     return nome_empresa, qntd_jogos
+
+def preco_medio_jogos(jogos):
+    soma = 0
+    for jogo in jogos:
+        soma = soma + jogo["preco"]
+    return soma / len(jogos)
     
-
-
 def carrega_jogos():
     return(prepara_jogos(ler_csv()))
+
     
-
-
 if __name__ == "__main__":
     jogos = carrega_jogos()
     for jogo in jogos:
