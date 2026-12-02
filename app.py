@@ -165,9 +165,14 @@ def mostrar_catalogo(jogos):
         )
 
         titulo = st.selectbox("Escolha um jogo", listar_jogos(dados_tabela))
+        nota = st.slider("Sua nota para o jogo", 0, 10, 5)
         if st.button("⭐ Adicionar aos favoritos"):
-            
-            
+            #procura o dicionario do jogo escolhido pelo nome
+            jogo_escolhido = [jogo for jogo in encontrados if jogo["jogo"] == titulo][0]
+            fav = favoritos.ler_favoritos()
+            favoritos.adicionar_favorito(fav, jogo_escolhido, nota)
+            st.success(f"{titulo} foi adicionado aos favoritos!")
+
     if st.button("❓ Recomendar um jogo aleatório"):
         jogo_sorteado = sortear_jogo(jogos)
 
