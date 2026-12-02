@@ -13,7 +13,7 @@ Este projeto é um dashboard interativo desenvolvido em Python utilizando o Stre
 
 **Adicionar aos favoritos:** Abaixo da tabela agora possui uma caixa de seleção para escolher um jogo entre todos que estão no arquivo CSV, e logo abaixo háuma faixa de 0 a 10 onde o usuário pode informar a nota do jogo que deseja adicionar aos favoritos. Quando o usuário clicar no botão iterativo ("⭐ Adicionar aos favoritos"), o jogo é salvo em um arquivo .txt.
 
-**Funções refatoradas** Algumas funções de tratamento de dados foram refatoradas e possuem métodos diferentes como por exemplo list comprehension, tuplas, .sort(), .items() e .values().
+**Funções refatoradas:** Algumas funções de tratamento de dados foram refatoradas e possuem métodos diferentes como por exemplo list comprehension, tuplas, .sort(), .items() e .values().
 
 **Nova métrica e coluna na tabela:** Nova métrica de preço médio dos jogos e a nova coluna na tabela no qual transcreve a nota do metascore como excelente, bom, regular ou ruim.
 
