@@ -58,6 +58,13 @@ class Favoritos:
             del self.jogos[nome]
             self.salvar()
 
+    def ja_favoritado(self, nome):
+        """Usa a interseccao de conjuntos para saber se o jogo ja esta nos favoritos."""
+        salvos = set(self.jogos.keys())
+        escolhido = set()
+        escolhido.add(nome)
+        return len(salvos & escolhido) > 0
+
     def total(self):
         """Soma o preco de todos os favoritos."""
         total = 0
@@ -79,6 +86,7 @@ if __name__ == "__main__":
     fav.adicionar(jogos[0], 8)
     fav.adicionar(jogos[1], 6)
     print(fav)
+    print("Ja favoritado?", fav.ja_favoritado(jogos[0]["jogo"]), fav.ja_favoritado(jogos[2]["jogo"]))
     print("Original tem nota_pessoal?", "nota_pessoal" in jogos[0])
 
     fav.editar_nota(jogos[0]["jogo"], 10)
