@@ -189,7 +189,7 @@ def mostrar_catalogo(jogos):
         st.image("https://static.wikitide.net/nicosnextbotswiki/7/74/Nextbot_steamhappy.png", width=50)
        
 def mostrar_favoritos(jogos):
-    """Mostra os favoritos salvos em uma tabela."""
+    """Mostra os favoritos e permite editar a nota e remover."""
     fav = favoritos.ler_favoritos()
     if len(fav) == 0:
         st.info("Nenhum favorito ainda.")
@@ -199,6 +199,20 @@ def mostrar_favoritos(jogos):
     col1.metric("Favoritos", len(fav))
     col2.metric("Total", f"$ {somar_favoritos(fav):.2f}")
     st.dataframe(montar_tabela_favoritos(fav), hide_index=True, width="stretch")
+
+    #escolhe um favorito pelo nome usando as chaves do dicionario
+    nome = st.selectbox("Escolha um favorito", list(fav.keys()))
+    favorito = fav[nome]
+    nova_nota = st.slider("Nova nota", 0, 10, favorito["nota_pessoal"])
+
+    col1, col2 = st.columns(2)
+    if col1.button("💾 Salvar nota"):
+        favoritos.editar_nota(fav, nome, nova_nota)
+        st.rerun()
+
+    if col2.button("🗑️ Remover dos favoritos"):
+        favoritos.remover_favorito(fav, nome)
+        st.rerun()
 
 
 def main():
