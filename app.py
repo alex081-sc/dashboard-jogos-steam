@@ -69,13 +69,6 @@ def faixa_metascore(nota): # outra funcao extra
     elif nota < 25:
         return 'Tente denovo mt ruim slk'
 
-def somar_favoritos(favoritos):
-    """Soma o preço de todos os favoritos."""
-    total = 0
-    for favorito in favoritos.values():
-        total = total + favorito["preco"]
-    return total
-
 def filtrar_por_preco(jogos, minimo, maximo):
     """Devolve só os livros com preço entre o mínimo e o máximo."""
     return [jogo for jogo in jogos if jogo["preco"] >= minimo and jogo["preco"] <= maximo]
@@ -170,9 +163,9 @@ def mostrar_catalogo(jogos):
         if st.button("⭐ Adicionar aos favoritos"):
             #procura o dicionario do jogo escolhido pelo nome
             jogo_escolhido = [jogo for jogo in encontrados if jogo["jogo"] == titulo][0]
-            fav = favoritos.ler_favoritos()
-            favoritos.adicionar_favorito(fav, jogo_escolhido, nota)
-            st.success(f"{titulo} foi adicionado aos favoritos!")
+            fav = favoritos.Favoritos()
+            fav.adicionar(jogo_escolhido, nota)
+            st.success(f"{titulo} foi adicionado aos favoritos! Agora você tem {fav}")
 
     if st.button("❓ Recomendar um jogo aleatório"):
         jogo_sorteado = sortear_jogo(jogos)
@@ -190,28 +183,28 @@ def mostrar_catalogo(jogos):
        
 def mostrar_favoritos(jogos):
     """Mostra os favoritos e permite editar a nota e remover."""
-    fav = favoritos.ler_favoritos()
-    if len(fav) == 0:
+    fav = favoritos.Favoritos()
+    if len(fav.jogos) == 0:
         st.info("Nenhum favorito ainda.")
         return
 
     col1, col2 = st.columns(2)
-    col1.metric("Favoritos", len(fav))
-    col2.metric("Total", f"$ {somar_favoritos(fav):.2f}")
-    st.dataframe(montar_tabela_favoritos(fav), hide_index=True, width="stretch")
+    col1.metric("Favoritos", len(fav.jogos))
+    col2.metric("Total", f"$ {fav.total():.2f}")
+    st.dataframe(montar_tabela_favoritos(fav.jogos), hide_index=True, width="stretch")
 
     #escolhe um favorito pelo nome usando as chaves do dicionario
-    nome = st.selectbox("Escolha um favorito", list(fav.keys()))
-    favorito = fav[nome]
+    nome = st.selectbox("Escolha um favorito", list(fav.jogos.keys()))
+    favorito = fav.jogos[nome]
     nova_nota = st.slider("Nova nota", 0, 10, favorito["nota_pessoal"])
 
     col1, col2 = st.columns(2)
     if col1.button("💾 Salvar nota"):
-        favoritos.editar_nota(fav, nome, nova_nota)
+        fav.editar_nota(nome, nova_nota)
         st.rerun()
 
     if col2.button("🗑️ Remover dos favoritos"):
-        favoritos.remover_favorito(fav, nome)
+        fav.remover(nome)
         st.rerun()
 
 
