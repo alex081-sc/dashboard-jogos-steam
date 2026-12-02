@@ -22,6 +22,8 @@ Este projeto é um dashboard interativo desenvolvido em Python utilizando o Stre
 ### 💻 Bônus POO
 **Classe favoritos __init__ (POO):** A construção da lista favoritos foi programada utilizando classe no python, no qual o ("__init__") recebe o caminho do arquivo e o dicionário que recebe os dados.
 
+**__str__:** Informa o valor total dos jogos da lista favoritos.
+
 **Métodos da classe favoritos:** A classe favoritos possui todos os métodos necessários para o tratamento dos dados do dicionário favoritos, sendo eles:
 - [x] ler.favoritos() -> faz a leitura do arquivo.
 - [x] salvar() -> salva os jogos que o usuário adicionou aos favoritos.
@@ -32,6 +34,7 @@ Este projeto é um dashboard interativo desenvolvido em Python utilizando o Stre
 - [x] total() -> calcula o valor total dos jogos na lista de favoritos.
 
 ---
+
 
 ## 🚀 Funcionalidades Implementadas M2
 
