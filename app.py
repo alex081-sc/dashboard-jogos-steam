@@ -29,12 +29,13 @@ def montar_tabela(jogos):
 def montar_tabela_favoritos(favoritos):
     """Prepara as linhas da tabela de favoritos."""
     tabela = []
-    for jogo, favorito in favoritos.items():
+    for nome, favorito in favoritos.items():
         linha = {
-            "Jogo": jogo,
-            "Preço": f"£ {jogo['preco']:.2f}",
-            "Status": jogo["status"],
-            "Comentário": jogo["comentario"],
+            "Jogo": nome,
+            "Desenvolvedora": favorito["desenvolvedora"],
+            "Preço": f"${favorito['preco']:.2f}",
+            "Metascore": favorito["metascore"],
+            "Sua nota": favorito["nota_pessoal"],
         }
         tabela.append(linha)
     return tabela
@@ -188,7 +189,7 @@ def mostrar_catalogo(jogos):
         st.image("https://static.wikitide.net/nicosnextbotswiki/7/74/Nextbot_steamhappy.png", width=50)
        
 def mostrar_favoritos(jogos):
-    """Mostra os favoritos e permite editar, remover e simular desconto."""
+    """Mostra os favoritos salvos em uma tabela."""
     fav = favoritos.ler_favoritos()
     if len(fav) == 0:
         st.info("Nenhum favorito ainda.")
@@ -198,33 +199,6 @@ def mostrar_favoritos(jogos):
     col1.metric("Favoritos", len(fav))
     col2.metric("Total", f"$ {somar_favoritos(fav):.2f}")
     st.dataframe(montar_tabela_favoritos(fav), hide_index=True, width="stretch")
-
-    todas = set(listar_categorias(jogos))
-    favoritadas = categorias_dos_favoritos(fav)
-    faltam = todas - favoritadas
-    st.caption(f"Seus favoritos cobrem {len(fav)} das {len(todas)} categorias.")
-    with st.expander(f"📂 {len(faltam)} categorias ainda sem favoritos"):
-        st.write(sorted(faltam))
-
-    jogo = st.selectbox("Escolha um favorito", list(fav.keys()))
-    favorito = favoritos[jogo]
-
-    col1, col2 = st.columns(2)
-    col1.metric("Preço", f"£ {favorito['preco']:.2f}")
-    col2.metric("Com 10% de desconto", f"£ {aplicar_desconto(favorito, 10)['preco']:.2f}")
-
-    status = st.selectbox("Status", STATUS, index=STATUS.index(favorito["status"]))
-    comentario = st.text_input("Comentário", favorito["comentario"])
-
-    if st.button("💾 Salvar alterações"):
-        favorito.update({"status": status, "comentario": comentario})
-        dados.gravar_favoritos(favoritos)
-        st.rerun()
-
-    if st.button("🗑️ Remover"):
-        del favoritos[titulo]
-        dados.gravar_favoritos(favoritos)
-        st.rerun()
 
 
 def main():
