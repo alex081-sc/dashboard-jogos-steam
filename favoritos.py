@@ -43,6 +43,16 @@ def adicionar_favorito(favoritos, jogo, nota):
     favoritos[favorito["jogo"]] = favorito
     salvar_favoritos(favoritos)
 
+def editar_nota(favoritos, nome, nota):
+    if nome in favoritos:
+        favoritos[nome].update({"nota_pessoal": nota})
+        salvar_favoritos(favoritos)
+
+def remover_favorito(favoritos, nome):
+    if nome in favoritos:
+        del favoritos[nome]
+        salvar_favoritos(favoritos)
+
 
 
 if __name__ == "__main__":
@@ -54,3 +64,9 @@ if __name__ == "__main__":
     adicionar_favorito(favoritos, jogos[0], 9)
     print(favoritos)
     print("Original tem nota_pessoal?", "nota_pessoal" in jogos[0])
+
+    editar_nota(favoritos, jogos[0]["jogo"], 7)
+    print("Nota depois de editar:", ler_favoritos()[jogos[0]["jogo"]]["nota_pessoal"])
+
+    remover_favorito(favoritos, jogos[0]["jogo"])
+    print("Favoritos depois de remover:", ler_favoritos())
