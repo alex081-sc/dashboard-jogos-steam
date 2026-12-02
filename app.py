@@ -80,7 +80,7 @@ def filtrar_por_preco(jogos, minimo, maximo):
     return [jogo for jogo in jogos if jogo["preco"] >= minimo and jogo["preco"] <= maximo]
 
 def listar_jogos(jogos):
-    return [jogo["jogo"] for jogo in jogos]
+    return [jogo["Jogo"] for jogo in jogos]
 
 def calcular_faixa_precos(jogos):
     """Devolve o menor e o maior preço, em uma tupla: (10.0, 59.99)."""
@@ -91,7 +91,7 @@ def calcular_faixa_precos(jogos):
             menor = jogo["preco"]
         if jogo["preco"] > maior:
             maior = jogo["preco"]
-    return menor, maior
+    return float(menor), float(maior)
 
 def ordenar_jogos(jogos, ordem):
     """Devolve uma nova lista com os livros na ordem escolhida."""
@@ -124,24 +124,31 @@ def mostrar_catalogo(jogos):
     col4.metric(f"Preço médio dos jogos", f"${preco_medio:.2f}")
     col_busca, col_desenv, col_ordem = st.columns(3)
 
+    #filtros
     busca = col_busca.text_input(label="Nome do Jogo", type="search", live=True)
     opcao = col_desenv.selectbox("Filtrar por desenvolvedoras",["Todas"] + listar_desenvolvedoras(jogos))    
-
-    jogos_filtrados = filtrar_por_desenvolvedora(opcao, jogos)
-    jogo_buscado = buscar_jogos(busca, jogos_filtrados)
-    dados_tabela = montar_tabela(jogo_buscado)
     ordem = col_ordem.selectbox("↕️ Ordenar por", ORDENS)
+
+    #funções para encontrar faixas de preço
+    menor, maior = calcular_faixa_precos(jogos)
+    minimo, maximo = st.slider("💰 Faixa de preço ($)", menor, maior, (menor, maior))
     
-    encontrados = jogos_filtrados
+    #encontrar as informações de cada filtro
+    encontrados = jogos
+    encontrados = filtrar_por_desenvolvedora(opcao, jogos)
     encontrados = buscar_jogos(busca, encontrados)
-    #encontrados = filtrar_por_preco(encontrados, minimo, maximo)
+    encontrados = filtrar_por_preco(encontrados, minimo, maximo)
     encontrados = ordenar_jogos(encontrados, ordem)
+
+    #após encontrar, a tabela é montada utilizando a variavel "encontrados"
+    dados_tabela = montar_tabela(encontrados)
 
     if len(dados_tabela) == 0:
         st.warning("Nenhum jogo encontrado!")
     else:
         tabela = pd.DataFrame(dados_tabela)
 
+        #transformando a nota em uma barra visual
         st.data_editor(
             tabela,
             column_config={
@@ -157,12 +164,10 @@ def mostrar_catalogo(jogos):
         hide_index=True,
         )
 
-        titulo = st.selectbox("Escolha um jogo", listar_jogos(encontrados))
+        titulo = st.selectbox("Escolha um jogo", listar_jogos(dados_tabela))
         if st.button("⭐ Adicionar aos favoritos"):
-            '''favs = favoritos.ler_favoritos()'''
             
             
-
     if st.button("❓ Recomendar um jogo aleatório"):
         jogo_sorteado = sortear_jogo(jogos)
 
@@ -218,6 +223,9 @@ def mostrar_favoritos(jogos):
 
 
 def main():
+    st.set_page_config(page_title="Dashboard de Jogos da Steam", page_icon="🎮", layout="wide")
+    st.title("🎮 Dashboard de Jogos da Steam")
+    
     # estilização do fundo da dashboard
     st.markdown(
     """
@@ -239,9 +247,6 @@ def main():
     """,
     unsafe_allow_html=True
     ) 
-
-    st.set_page_config(page_title="Dashboard de Jogos da Steam", page_icon="🎮", layout="wide")
-    st.title("🎮 Dashboard de Jogos da Steam")
 
     jogos = dados.carrega_jogos()
 
