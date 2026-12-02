@@ -5,7 +5,6 @@ import random as rd
 import dados
 import favoritos
 
-STATUS = ["Quero jogar", "Jogando", "Zerado"]
 ORDENS = ["Nome", "Menor preço", "Maior preço", "Melhor nota"]
 
 def montar_tabela(jogos):
